@@ -48,14 +48,21 @@ temperature (°C), relative change in length (%), differential change in length.
 
 ### DSC / TGA — Setaram
 
-`.txt` exports are **UTF-16LE without a BOM**, which is exactly the case `pkynetics`' encoding
-detection is written for; the `.csv` exports are Latin-1 with `;` separators and decimal commas.
+`.txt` exports are **UTF-16LE** (the Duran file includes a BOM); the `.csv` views are
+Latin-1 with `;` separators and decimal commas.
 
 | File | Size | Run |
 |---|---|---|
 | `dsc_setaram_duran.txt` | 2.39 MB | Duran glass, MAC250-MS20 cell, 34.04 mg, 2024-07-26. Simultaneous TG + heat flow. |
-| `dsc_setaram_duran.csv` | 2.5 KB | The same run, exported as CSV: time, furnace and sample temperature, TG, heat flow. |
-| `tga_setaram_duran.csv` | 753 B | The same run again, without the heat-flow column. |
+| `dsc_setaram_duran.csv` | 630 KiB | All 13,002 readings from the TXT file, converted to CSV without rounding: time, furnace and sample temperature, TG, heat flow. |
+| `tga_setaram_duran.csv` | 496 KiB | The same 13,002 readings, without the heat-flow column. |
+
+The v1 CSVs contain invalid decimal strings and differ from the TXT in sampling
+interval and initial readings; their original uncorrupted measurements are not available
+in this repository. In v2, both CSVs are derived views of the intact TXT run, not guessed
+repairs of the v1 numbers. The original TXT and all other files are unchanged.
+`python scripts/export_setaram_csv.py` reproduces the CSVs from the original text without
+rounding. The previous release remains immutable.
 
 ### Heat capacity — Setaram, three-step method
 
@@ -77,6 +84,6 @@ sample), recorded 2025-01-08. They are meant to be used together.
 ## Provenance and license
 
 All runs were recorded on the instruments named above and are released, like `pkynetics`
-itself, under the [MIT License](LICENSE). Operator names appear in some instrument headers,
-which are kept verbatim so the files stay byte-identical to what the instrument wrote — the
-importers are tested against exactly these bytes.
+itself, under the [MIT License](LICENSE). Operator names appear in some instrument
+headers, which remain verbatim in the raw files. The original instrument exports are
+byte-identical; the two derived CSV views are documented above.
